@@ -144,6 +144,16 @@
             <p>Signed in as owner</p>
             <button class="button button-light" id="owner-sign-out" type="button">Sign out</button>
           </div>
+          <form class="project-form password-form" id="owner-password-form">
+            <h3>Set or change your login password</h3>
+            <div class="form-row">
+              <label for="owner-new-password">New password</label>
+              <input id="owner-new-password" name="password" type="password" minlength="12" autocomplete="new-password" required>
+            </div>
+            <div class="form-actions">
+              <button class="button button-light" type="submit">Update password</button>
+            </div>
+          </form>
           <form class="project-form" id="project-form">
             <h3 id="project-form-title">Add a project</h3>
             <div class="form-row">
@@ -188,7 +198,7 @@
 
     <section class="contact-section container" id="contact" aria-labelledby="contact-title">
       <div class="contact-mark" aria-hidden="true">ID<span>.</span></div>
-      <div><p class="section-label"><span>04</span> SAY HELLO</p><h2 id="contact-title">Have a good problem<br>to solve?</h2><p class="contact-copy">I’d be glad to hear about it. Add your email address in <code>script.js</code> to turn on the contact link.</p></div>
+      <div><p class="section-label"><span>04</span> SAY HELLO</p><h2 id="contact-title">Have a good problem<br>to solve?</h2><p class="contact-copy">I’d be glad to hear about it. Use the email button to contact me.</p></div>
       <a class="button button-dark contact-button" id="contact-link" href="#contact" aria-label="Contact Isaac, email address to be added">Email Isaac <span aria-hidden="true">↗</span></a>
     </section>
   </main>

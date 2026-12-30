@@ -12,6 +12,7 @@ const loginForm = document.querySelector("#owner-login");
 const closeLoginButton = document.querySelector("#close-owner-login");
 const ownerTools = document.querySelector("#owner-tools");
 const signOutButton = document.querySelector("#owner-sign-out");
+const ownerPasswordForm = document.querySelector("#owner-password-form");
 const projectForm = document.querySelector("#project-form");
 const cancelProjectEditButton = document.querySelector("#cancel-project-edit");
 const projectGrid = document.querySelector("#project-grid");
@@ -188,6 +189,22 @@ loginForm.addEventListener("submit", async (event) => {
 signOutButton.addEventListener("click", async () => {
   const { error } = await supabaseClient.auth.signOut();
   if (error) projectStatus.textContent = "Could not sign out. Please try again.";
+});
+
+ownerPasswordForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (currentUser?.id !== config.ownerId) return;
+
+  const { error } = await supabaseClient.auth.updateUser({
+    password: ownerPasswordForm.elements.password.value
+  });
+  if (error) {
+    projectStatus.textContent = "Password could not be updated. Check that it has at least 12 characters.";
+    return;
+  }
+
+  ownerPasswordForm.reset();
+  projectStatus.textContent = "Password updated.";
 });
 
 projectForm.addEventListener("submit", async (event) => {
