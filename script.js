@@ -13,6 +13,8 @@ const closeLoginButton = document.querySelector("#close-owner-login");
 const ownerTools = document.querySelector("#owner-tools");
 const signOutButton = document.querySelector("#owner-sign-out");
 const ownerPasswordForm = document.querySelector("#owner-password-form");
+const ownerPasswordTitle = document.querySelector("#owner-password-title");
+const ownerPasswordHelp = document.querySelector("#owner-password-help");
 const projectForm = document.querySelector("#project-form");
 const cancelProjectEditButton = document.querySelector("#cancel-project-edit");
 const projectGrid = document.querySelector("#project-grid");
@@ -26,6 +28,7 @@ const supabaseClient = hasSupabaseConfig && window.supabase
   : null;
 let currentUser = null;
 let editingProjectId = null;
+let recoveryPromptShown = false;
 
 yearLabel.textContent = new Date().getFullYear();
 
@@ -204,6 +207,10 @@ ownerPasswordForm.addEventListener("submit", async (event) => {
   }
 
   ownerPasswordForm.reset();
+  ownerPasswordForm.classList.remove("is-recovery");
+  ownerPasswordTitle.textContent = "Set or change your login password";
+  ownerPasswordHelp.hidden = true;
+  recoveryPromptShown = false;
   projectStatus.textContent = "Password updated.";
 });
 
@@ -284,7 +291,7 @@ projectGrid.addEventListener("click", async (event) => {
   }
 });
 
-function updateOwnerControls(session) {
+function updateOwnerControls(session, authEvent = "") {
   currentUser = session?.user || null;
   const isOwner = currentUser?.id === config.ownerId;
   ownerTools.hidden = !isOwner;
@@ -293,6 +300,20 @@ function updateOwnerControls(session) {
   if (isOwner) {
     loginForm.hidden = true;
     loginToggle.setAttribute("aria-expanded", "false");
+    const isRecovery = authEvent === "PASSWORD_RECOVERY" || window.location.hash.includes("type=recovery");
+    if (isRecovery) {
+      ownerPasswordForm.classList.add("is-recovery");
+      ownerPasswordTitle.textContent = "Set a new password";
+      ownerPasswordHelp.hidden = false;
+      projectStatus.textContent = "Set a new password to finish resetting your owner login.";
+      if (!recoveryPromptShown) {
+        recoveryPromptShown = true;
+        requestAnimationFrame(() => {
+          ownerPasswordForm.scrollIntoView({ behavior: "smooth", block: "center" });
+          ownerPasswordForm.elements.password.focus();
+        });
+      }
+    }
   } else if (currentUser) {
     projectStatus.textContent = "This account is not authorized to manage projects.";
     setTimeout(() => { void supabaseClient.auth.signOut(); }, 0);
@@ -303,7 +324,7 @@ function updateOwnerControls(session) {
 
 if (supabaseClient) {
   supabaseClient.auth.getSession().then(({ data }) => updateOwnerControls(data.session));
-  supabaseClient.auth.onAuthStateChange((_event, session) => updateOwnerControls(session));
+  supabaseClient.auth.onAuthStateChange((event, session) => updateOwnerControls(session, event));
 } else {
   projectStatus.textContent = "Project storage is not configured yet.";
 }

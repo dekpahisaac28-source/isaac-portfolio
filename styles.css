@@ -74,6 +74,8 @@ h1, h2, h3, p { margin-top: 0; }
 .owner-tools[hidden], .login-form[hidden] { display: none; }
 .owner-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 20px; }
 .owner-toolbar p { margin: 0; color: var(--muted); font-size: 12px; }
+.password-form.is-recovery { border: 2px solid #819e56; background: var(--white); }
+.password-form .password-help { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 12px; }
 .project-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-block: 22px 28px; padding: 22px; border: 1px solid var(--line); background: var(--paper); }
 .project-form[hidden] { display: none; }
 .project-form h3 { grid-column: 1 / -1; margin: 0; font-size: 18px; }

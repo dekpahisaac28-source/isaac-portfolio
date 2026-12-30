@@ -94,7 +94,8 @@
             <button class="button button-light" id="owner-sign-out" type="button">Sign out</button>
           </div>
           <form class="project-form password-form" id="owner-password-form">
-            <h3>Set or change your login password</h3>
+            <h3 id="owner-password-title">Set or change your login password</h3>
+            <p class="password-help" id="owner-password-help" hidden>Choose a new password to finish resetting your owner login.</p>
             <div class="form-row">
               <label for="owner-new-password">New password</label>
               <input id="owner-new-password" name="password" type="password" minlength="12" autocomplete="new-password" required>
